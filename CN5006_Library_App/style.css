@@ -1,0 +1,1705 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    max-width: 420px;
+    margin: 30px auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input, select, button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 6px;
+}
+
+button {
+    margin-top: 25px;
+    background-color: #23466b;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+
+:root {
+    color-scheme: light;
+    --page-bg: #f4f6f8;
+    --text-color: #152438;
+    --field-bg: #ffffff;
+    --field-border: #b9c4d0;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #101923;
+    --text-color: #f4f0e9;
+    --field-bg: #243447;
+    --field-border: #506176;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+}
+
+input, select {
+    background-color: var(--field-bg);
+    color: var(--text-color);
+    border: 1px solid var(--field-border);
+    border-radius: 8px;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: auto;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 24px;
+    background: var(--field-bg);
+    color: var(--text-color);
+    border: 1px solid var(--field-border);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 70px 16px 24px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* Register button - Light Mode */
+:root {
+    --register-btn: #23466b;
+    --register-hover: #315d85;
+    --register-stars: #dceeff;
+}
+
+/* Register button - Dark Mode */
+:root[data-theme="dark"] {
+    --register-btn: #305c89;
+    --register-hover: #4178ad;
+    --register-stars: #ffe3a8;
+}
+
+form button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--register-btn);
+    border-radius: 10px;
+    transition: background-color 0.3s,
+                box-shadow 0.3s,
+                transform 0.2s;
+}
+
+/* Small stars */
+form button[type="submit"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+
+    background-image:
+        radial-gradient(circle at 12% 25%,
+            var(--register-stars) 1px, transparent 2px),
+        radial-gradient(circle at 28% 75%,
+            var(--register-stars) 1px, transparent 2px),
+        radial-gradient(circle at 78% 20%,
+            var(--register-stars) 1px, transparent 2px),
+        radial-gradient(circle at 90% 70%,
+            var(--register-stars) 1px, transparent 2px);
+
+    transition: opacity 0.3s;
+}
+
+/* Hover effect */
+form button[type="submit"]:hover {
+    background-color: var(--register-hover);
+    box-shadow: 0 8px 24px rgba(50, 110, 170, 0.25);
+    transform: translateY(-2px);
+}
+
+form button[type="submit"]:hover::after {
+    opacity: 1;
+}
+
+form button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+form button[type="submit"]:focus-visible {
+    outline: 2px solid var(--register-stars);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    form button[type="submit"],
+    form button[type="submit"]::after {
+        transition: none;
+    }
+}
+
+
+/* Replace the old static stars */
+form button[type="submit"]::after {
+    display: none;
+}
+
+/* Moving comet particles */
+.comet-particle {
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--register-stars)
+    );
+
+    filter: drop-shadow(
+        0 0 4px var(--register-stars)
+    );
+
+    animation: comet-flight 800ms ease-out forwards;
+}
+
+/* Bright head of the comet */
+.comet-particle::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--register-stars);
+    box-shadow: 0 0 7px var(--register-stars);
+}
+
+/* Comet movement */
+@keyframes comet-flight {
+    0% {
+        opacity: 0;
+        transform: translate(-8px, 6px)
+                   rotate(-25deg) scaleX(0.5);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(35px, -20px)
+                   rotate(-25deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comet-particle {
+        display: none;
+    }
+}
+
+
+/* ===== NOISIS SHARED PAGE STYLES ===== */
+
+body.app-page {
+    background: #101b28;
+    color: #f5f5f2;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+body.app-page main {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+    padding: 48px 16px 70px;
+}
+
+body.app-page h1 {
+    text-align: center;
+    font-size: clamp(32px, 4vw, 46px);
+    margin-bottom: 32px;
+}
+
+body.app-page a {
+    color: #90bff1;
+}
+
+body.app-page a:hover {
+    color: #ffffff;
+}
+
+/* LOGIN */
+
+body.login-page main {
+    max-width: 520px;
+}
+
+body.login-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.login-page label {
+    font-weight: 500;
+}
+
+body.login-page input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #50637a;
+    border-radius: 8px;
+    background: #263b51;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+body.login-page input:focus {
+    outline: 2px solid #73b5ec;
+    outline-offset: 2px;
+}
+
+body.login-page button[type="submit"] {
+    min-height: 48px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #356998;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+body.login-page button[type="submit"]:hover {
+    background: #4381b7;
+}
+
+body.login-page [role="alert"] {
+    color: #ffb6b6;
+    background: #492b36;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* DASHBOARD */
+
+body.dashboard-page h2 {
+    margin-top: 28px;
+}
+
+body.dashboard-page ul {
+    padding-left: 28px;
+}
+
+body.dashboard-page li {
+    padding: 6px 0;
+}
+
+@media (max-width: 600px) {
+    body.app-page main {
+        padding: 30px 8px;
+    }
+}
+
+
+/* ===== NOISIS PROFESSIONAL DASHBOARD ===== */
+
+body.dashboard-page .dashboard-shell {
+    box-sizing: border-box;
+    width: min(1100px, 92%);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 0 70px;
+}
+
+body.dashboard-page .dashboard-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 32px;
+    background: #1c2b3d;
+    border: 1px solid #34495e;
+    border-radius: 18px;
+}
+
+body.dashboard-page .dashboard-eyebrow {
+    color: #9eb8d4;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+body.dashboard-page .dashboard-hero h1 {
+    text-align: left;
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 16px;
+}
+
+body.dashboard-page .dashboard-role {
+    display: inline-block;
+    font-size: 17px;
+    padding: 9px 16px;
+    margin: 0;
+    border-radius: 10px;
+    background: #30465e;
+}
+
+body.dashboard-page a.dashboard-logout {
+    color: #ffffff;
+    text-decoration: none;
+    background: #385e82;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+body.dashboard-page .dashboard-section {
+    margin-top: 40px;
+}
+
+body.dashboard-page .dashboard-section h2 {
+    margin-bottom: 24px;
+}
+
+body.dashboard-page .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+body.dashboard-page a.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 28px;
+    background: #25394e;
+    border: 1px solid #40566c;
+    border-radius: 16px;
+
+    color: #ffffff;
+    text-decoration: none;
+    min-height: 225px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body.dashboard-page a.dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: #73b5ec;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+body.dashboard-page a.dashboard-card:focus-visible,
+body.dashboard-page a.dashboard-logout:focus-visible {
+    outline: 3px solid #9ac8fc;
+    outline-offset: 3px;
+}
+
+body.dashboard-page .dashboard-icon {
+    font-size: 32px;
+}
+
+body.dashboard-page .dashboard-card h3 {
+    font-size: 20px;
+    margin: 0;
+}
+
+body.dashboard-page .dashboard-card p {
+    color: #d0dbe7;
+    font-size: 16px;
+    margin: 0;
+}
+
+body.dashboard-page .dashboard-note {
+    margin-top: 24px;
+    color: #aabed1;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    body.dashboard-page .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body.dashboard-page .dashboard-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+
+    body.dashboard-page .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.dashboard-page a.dashboard-card {
+        min-height: 170px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.dashboard-page a.dashboard-card {
+        transition: none;
+    }
+
+    body.dashboard-page a.dashboard-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ===== DASHBOARD FINAL IMPROVEMENTS ===== */
+
+/* Top navigation */
+
+body.dashboard-page .dashboard-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+body.dashboard-page a.dashboard-brand {
+    color: #f4f6fa;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+body.dashboard-page #theme-toggle {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+    background: #263b51;
+    border: 1px solid #506176;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Cards and comet positioning */
+
+body.dashboard-page .dashboard-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Light Mode */
+
+:root[data-theme="light"] body.dashboard-page {
+    background: #f4f6f8;
+    color: #152438;
+}
+
+:root[data-theme="light"] body.dashboard-page .dashboard-hero {
+    background: #ffffff;
+    border-color: #d7e0ea;
+}
+
+:root[data-theme="light"] body.dashboard-page .dashboard-eyebrow {
+    color: #506782;
+}
+
+:root[data-theme="light"] body.dashboard-page .dashboard-role {
+    background: #e6edf5;
+    color: #152438;
+}
+
+:root[data-theme="light"] body.dashboard-page a.dashboard-card {
+    background: #ffffff;
+    color: #152438;
+    border-color: #d7e0ea;
+}
+
+:root[data-theme="light"] body.dashboard-page .dashboard-card p {
+    color: #506176;
+}
+
+:root[data-theme="light"] body.dashboard-page .dashboard-note {
+    color: #506176;
+}
+
+:root[data-theme="light"] body.dashboard-page a.dashboard-brand {
+    color: #152438;
+}
+
+:root[data-theme="light"] body.dashboard-page #theme-toggle {
+    background: #e6edf5;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+/* Theme-aware comet colors */
+
+body.dashboard-page {
+    --register-stars: #ffe3a8;
+}
+
+:root[data-theme="light"] body.dashboard-page {
+    --register-stars: #356998;
+}
+
+/* Accessibility */
+
+@media (max-width: 600px) {
+    body.dashboard-page .dashboard-topbar {
+        align-items: center;
+    }
+
+    body.dashboard-page a.dashboard-brand {
+        font-size: 20px;
+    }
+
+    body.dashboard-page #theme-toggle {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+
+/* ===== NOISIS ANIMATED DASHBOARD BACKGROUND ===== */
+
+body.dashboard-page {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    padding: 0;
+    background-color: #101b28;
+}
+
+/* Soft animated blue waves */
+
+body.dashboard-page::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 35%,
+            rgba(46, 113, 174, 0.18),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 75%,
+            rgba(32, 87, 148, 0.15),
+            transparent 45%
+        );
+
+    animation: noisis-waves 26s ease-in-out infinite alternate;
+}
+
+/* Keep content above the background */
+
+body.dashboard-page > main {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes noisis-waves {
+    0% {
+        transform: translate(-3%, 0%) scale(1);
+    }
+
+    50% {
+        transform: translate(3%, -3%) scale(1.05);
+    }
+
+    100% {
+        transform: translate(-2%, 3%) scale(1.02);
+    }
+}
+
+/* Logo */
+
+body.dashboard-page a.dashboard-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.dashboard-page .dashboard-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #356998, #274b78);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Light mode */
+
+:root[data-theme="light"] body.dashboard-page {
+    background-color: #f4f6f8;
+}
+
+:root[data-theme="light"] body.dashboard-page::before {
+    opacity: 0.4;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body.dashboard-page::before {
+        animation: none;
+    }
+}
+
+
+/* ===== LOGOUT COMET EFFECT ===== */
+
+body.dashboard-page a.dashboard-logout {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ===== GOLD COMETS ON LOGOUT ===== */
+
+body.dashboard-page a.dashboard-logout {
+    --register-stars: #ffe59a;
+}
+
+
+/* ===== ANIMATED BACKGROUND WAVES ===== */
+
+body.dashboard-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='240' viewBox='0 0 1200 240'%3E%3Cpath d='M0 90 Q150 30 300 90 T600 90 T900 90 T1200 90' fill='none' stroke='%2376b8eb' stroke-width='3' opacity='.22'/%3E%3Cpath d='M0 135 Q150 75 300 135 T600 135 T900 135 T1200 135' fill='none' stroke='%2376b8eb' stroke-width='2' opacity='.15'/%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 1200px 240px;
+
+    animation: noisis-wave-scroll 18s linear infinite;
+}
+
+@keyframes noisis-wave-scroll {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 1200px 0;
+    }
+}
+
+/* Softer waves in Light Mode */
+
+:root[data-theme="light"] body.dashboard-page::after {
+    opacity: 0.4;
+}
+
+/* Respect reduced-motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+    body.dashboard-page::after {
+        animation: none;
+    }
+}
+
+
+/* ===== NOISIS BRANDING ===== */
+
+body.dashboard-page .noisis-logo-symbol {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+body.dashboard-page .noisis-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body.dashboard-page .noisis-brand-text strong {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+body.dashboard-page .noisis-brand-text small {
+    color: #a9bed3;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    line-height: 1.4;
+}
+
+:root[data-theme="light"]
+body.dashboard-page .noisis-brand-text small {
+    color: #536b83;
+}
+
+@media (max-width: 600px) {
+    body.dashboard-page .noisis-logo-symbol {
+        width: 40px;
+        height: 40px;
+    }
+
+    body.dashboard-page .noisis-brand-text strong {
+        font-size: 21px;
+    }
+
+    body.dashboard-page .noisis-brand-text small {
+        font-size: 8px;
+        letter-spacing: 0.6px;
+    }
+}
+
+
+/* ===== NOISIS CURSOR WATER RIPPLES ===== */
+
+body.dashboard-page .dashboard-ripple-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Keep Dashboard content above ripples */
+
+body.dashboard-page > main {
+    position: relative;
+    z-index: 2;
+}
+
+/* Expanding water circles */
+
+body.dashboard-page .dashboard-ripple {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    pointer-events: none;
+
+    border: 1.5px solid rgba(137, 200, 247, 0.55);
+
+    box-shadow:
+        0 0 18px rgba(83, 163, 225, 0.15);
+
+    animation:
+        noisis-ripple-expand 1.4s ease-out forwards;
+}
+
+@keyframes noisis-ripple-expand {
+    0% {
+        opacity: 0.8;
+        transform:
+            translate(-50%, -50%) scale(0.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%) scale(5);
+    }
+}
+
+/* Light Mode */
+
+:root[data-theme="light"]
+body.dashboard-page .dashboard-ripple {
+    border-color: rgba(37, 91, 147, 0.42);
+
+    box-shadow:
+        0 0 12px rgba(37, 91, 147, 0.10);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body.dashboard-page .dashboard-ripple-layer {
+        display: none;
+    }
+}
+
+
+/* ===== NOISIS PROFESSIONAL LOGIN ===== */
+
+body.login-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: #101b28;
+    color: #f5f5f2;
+}
+
+/* Topbar */
+
+body.login-page .login-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+/* Brand */
+
+body.login-page a.login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.login-page .login-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+body.login-page .login-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body.login-page .login-brand-text strong {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+body.login-page .login-brand-text small {
+    color: #a9bed3;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+/* Header actions */
+
+body.login-page .login-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.login-page a.login-home-link,
+body.login-page #theme-toggle {
+    position: static;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 18px;
+
+    border-radius: 12px;
+    background: #263b51;
+    border: 1px solid #506176;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Login panel */
+
+body.login-page main.login-shell {
+    box-sizing: border-box;
+    width: min(520px, 100%);
+    max-width: 520px;
+    margin: 38px auto 60px;
+    padding: 36px 30px 42px;
+
+    background: #1c2b3d;
+    border: 1px solid #34495e;
+    border-radius: 18px;
+}
+
+body.login-page .login-eyebrow {
+    text-align: center;
+    color: #9eb8d4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+body.login-page .login-shell h1 {
+    margin: 12px 0 16px;
+    font-size: clamp(29px, 4vw, 39px);
+    text-align: center;
+}
+
+body.login-page .login-description {
+    text-align: center;
+    color: #c3cfda;
+    margin-bottom: 28px;
+}
+
+body.login-page form {
+    margin: 24px auto 0;
+}
+
+body.login-page .login-register-link {
+    margin-top: 30px;
+    text-align: center;
+    color: #c3cfda;
+}
+
+/* Comets on login button */
+
+body.login-page form button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    --register-stars: #ffe59a;
+}
+
+/* ===== LIGHT MODE ===== */
+
+:root[data-theme="light"] body.login-page {
+    background: #f4f6f8;
+    color: #152438;
+}
+
+:root[data-theme="light"]
+body.login-page main.login-shell {
+    background: #ffffff;
+    border-color: #d7e0ea;
+}
+
+:root[data-theme="light"]
+body.login-page a.login-brand {
+    color: #152438;
+}
+
+:root[data-theme="light"]
+body.login-page .login-brand-text small,
+:root[data-theme="light"]
+body.login-page .login-description,
+:root[data-theme="light"]
+body.login-page .login-register-link {
+    color: #506176;
+}
+
+:root[data-theme="light"]
+body.login-page .login-eyebrow {
+    color: #506782;
+}
+
+:root[data-theme="light"]
+body.login-page input {
+    background: #ffffff;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+:root[data-theme="light"]
+body.login-page #theme-toggle,
+:root[data-theme="light"]
+body.login-page a.login-home-link {
+    background: #e6edf5;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+:root[data-theme="light"]
+body.login-page form button[type="submit"] {
+    --register-stars: #ffe59a;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+    body.login-page {
+        padding: 24px 16px;
+    }
+
+    body.login-page .login-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    body.login-page .login-brand-text strong {
+        font-size: 21px;
+    }
+
+    body.login-page .login-brand-text small {
+        font-size: 8px;
+        letter-spacing: 0.6px;
+    }
+
+    body.login-page main.login-shell {
+        margin-top: 28px;
+        padding: 28px 20px;
+    }
+
+    body.login-page .login-topbar-actions {
+        width: 100%;
+    }
+}
+
+/* ===== LOGIN HEADER COMETS ===== */
+
+body.login-page .login-topbar-actions > a.login-home-link,
+body.login-page .login-topbar-actions > button#theme-toggle {
+    position: relative;
+
+    /* Reset old fixed-position offsets */
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    --register-stars: #ffe59a;
+}
+
+/* ===== DASHBOARD TOPBAR ACTIONS ===== */
+
+body.dashboard-page .dashboard-topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Shared button positioning */
+
+body.dashboard-page .dashboard-topbar-actions > .dashboard-home-link,
+body.dashboard-page .dashboard-topbar-actions > #theme-toggle {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: 160px;
+    height: 56px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0 12px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    --register-stars: #ffe59a;
+}
+
+/* Home link - Dark Mode */
+
+body.dashboard-page .dashboard-topbar-actions a.dashboard-home-link {
+    background: #263b51;
+    border: 1px solid #506176;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Home link - Light Mode */
+
+:root[data-theme="light"]
+body.dashboard-page .dashboard-topbar-actions a.dashboard-home-link {
+    background: #e6edf5;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+/* Hover */
+
+body.dashboard-page .dashboard-topbar-actions a.dashboard-home-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* Keyboard accessibility */
+
+body.dashboard-page .dashboard-topbar-actions a.dashboard-home-link:focus-visible {
+    outline: 3px solid #9ac8fc;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+
+
+@media (max-width: 600px) {
+    body.dashboard-page .dashboard-topbar-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    body.dashboard-page .dashboard-topbar-actions > .dashboard-home-link,
+    body.dashboard-page .dashboard-topbar-actions > #theme-toggle {
+        width: auto;
+        height: 50px;
+        flex: 1 1 130px;
+        min-width: 0;
+        min-height: 0;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* ===== NOISIS PROFESSIONAL REGISTER ===== */
+
+/* Page */
+
+body.register-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 28px 20px 70px;
+
+    background: #101b28;
+    color: #f5f5f2;
+}
+
+/* Topbar */
+
+body.register-page .register-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+/* Logo */
+
+body.register-page a.register-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.register-page .register-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+body.register-page .register-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body.register-page .register-brand-text strong {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+body.register-page .register-brand-text small {
+    color: #a9bed3;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+/* Header buttons */
+
+body.register-page .register-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.register-page a.register-home-link,
+body.register-page #theme-toggle {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 18px;
+
+    background: #263b51;
+    border: 1px solid #506176;
+    border-radius: 12px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    --register-stars: #ffe59a;
+}
+
+/* Registration panel */
+
+body.register-page main.register-shell {
+    box-sizing: border-box;
+
+    width: min(560px, 100%);
+    max-width: 560px;
+
+    margin: 35px auto 60px;
+    padding: 36px 36px 42px;
+
+    background: #1c2b3d;
+    border: 1px solid #34495e;
+    border-radius: 18px;
+}
+
+/* Headings */
+
+body.register-page .register-eyebrow {
+    text-align: center;
+    color: #9eb8d4;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+body.register-page .register-shell h1 {
+    text-align: center;
+    font-size: clamp(29px, 4vw, 39px);
+    line-height: 1.2;
+    margin: 12px 0 16px;
+}
+
+body.register-page .register-description {
+    text-align: center;
+    color: #c3cfda;
+    margin-bottom: 28px;
+}
+
+/* Form */
+
+body.register-page #registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-width: none;
+    margin: 24px auto 0;
+}
+
+body.register-page #registration-form label {
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+body.register-page #registration-form input,
+body.register-page #registration-form select {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 0;
+
+    padding: 12px;
+
+    background: #263b51;
+    color: #ffffff;
+
+    border: 1px solid #50637a;
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+body.register-page #registration-form input:focus,
+body.register-page #registration-form select:focus {
+    outline: 2px solid #73b5ec;
+    outline-offset: 2px;
+}
+
+body.register-page .register-hint {
+    margin: 0;
+    color: #c3cfda;
+    font-size: 13px;
+}
+
+/* Submit button */
+
+body.register-page #registration-form button[type="submit"] {
+    position: relative;
+
+    width: 100%;
+    min-height: 50px;
+    margin-top: 22px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #356998;
+    color: #ffffff;
+
+    border: 0;
+    border-radius: 10px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    --register-stars: #ffe59a;
+}
+
+/* Feedback */
+
+body.register-page #client-error:empty {
+    display: none;
+}
+
+body.register-page #client-error,
+body.register-page .register-message.error {
+    color: #ffd1d1;
+    background: #492b36;
+
+    border: 1px solid #8a4454;
+    border-radius: 10px;
+
+    padding: 12px;
+    margin: 8px 0;
+}
+
+body.register-page .register-message.success {
+    color: #d3ffe4;
+    background: #1c4937;
+
+    border: 1px solid #3c8661;
+    border-radius: 10px;
+
+    padding: 12px;
+}
+
+/* Bottom link */
+
+body.register-page .register-login-link {
+    margin-top: 30px;
+    text-align: center;
+    color: #c3cfda;
+}
+
+/* ===== REGISTER LIGHT MODE ===== */
+
+:root[data-theme="light"] body.register-page {
+    background: #f4f6f8;
+    color: #152438;
+}
+
+:root[data-theme="light"]
+body.register-page main.register-shell {
+    background: #ffffff;
+    border-color: #d7e0ea;
+}
+
+:root[data-theme="light"]
+body.register-page a.register-brand {
+    color: #152438;
+}
+
+:root[data-theme="light"]
+body.register-page .register-brand-text small,
+:root[data-theme="light"]
+body.register-page .register-description,
+:root[data-theme="light"]
+body.register-page .register-hint,
+:root[data-theme="light"]
+body.register-page .register-login-link {
+    color: #506176;
+}
+
+:root[data-theme="light"]
+body.register-page .register-eyebrow {
+    color: #506782;
+}
+
+:root[data-theme="light"]
+body.register-page #registration-form input,
+:root[data-theme="light"]
+body.register-page #registration-form select {
+    background: #ffffff;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+:root[data-theme="light"]
+body.register-page #theme-toggle,
+:root[data-theme="light"]
+body.register-page a.register-home-link {
+    background: #e6edf5;
+    color: #152438;
+    border-color: #b9c4d0;
+}
+
+:root[data-theme="light"]
+body.register-page #client-error,
+:root[data-theme="light"]
+body.register-page .register-message.error {
+    background: #fff0f0;
+    color: #9b2539;
+    border-color: #e9b7bf;
+}
+
+:root[data-theme="light"]
+body.register-page .register-message.success {
+    background: #e9f8ef;
+    color: #17613a;
+    border-color: #a9dfbf;
+}
+
+/* ===== REGISTER RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+    body.register-page {
+        padding: 24px 16px;
+    }
+
+    body.register-page .register-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    body.register-page .register-brand-text strong {
+        font-size: 21px;
+    }
+
+    body.register-page .register-brand-text small {
+        font-size: 8px;
+        letter-spacing: 0.6px;
+    }
+
+    body.register-page .register-topbar-actions {
+        width: 100%;
+    }
+
+    body.register-page main.register-shell {
+        margin-top: 28px;
+        padding: 28px 20px;
+    }
+
+    body.register-page a.register-home-link,
+    body.register-page #theme-toggle {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+}
+
+/* ===== NOISIS LIGHT MODE COMET COLORS ===== */
+
+/* Blue comets on light header buttons */
+
+:root[data-theme="light"]
+body.login-page .login-topbar-actions > .home-comet,
+
+:root[data-theme="light"]
+body.register-page .register-topbar-actions > .home-comet,
+
+:root[data-theme="light"]
+body.dashboard-page .dashboard-topbar-actions > .home-comet {
+    --register-stars: #24659c;
+}
+
+/* Gold comets remain on blue submit buttons */
+
+:root[data-theme="light"]
+body.login-page form button[type="submit"],
+
+:root[data-theme="light"]
+body.register-page form button[type="submit"] {
+    --register-stars: #ffe59a;
+}
+
+
+/* ===== LIGHT MODE LINK HOVER FIX ===== */
+
+/* Login and registration bottom links */
+
+:root[data-theme="light"]
+body.register-page .register-login-link a,
+
+:root[data-theme="light"]
+body.login-page .login-register-link a {
+    color: #285f93;
+    text-decoration: underline;
+}
+
+/* Keep links readable on hover and keyboard focus */
+
+:root[data-theme="light"]
+body.register-page .register-login-link a:hover,
+
+:root[data-theme="light"]
+body.register-page .register-login-link a:focus-visible,
+
+:root[data-theme="light"]
+body.login-page .login-register-link a:hover,
+
+:root[data-theme="light"]
+body.login-page .login-register-link a:focus-visible {
+    color: #16466c;
+    text-decoration: underline;
+}
+
+/* ===== FINAL LIGHT MODE THEME COMETS ===== */
+
+:root[data-theme="light"]
+body.register-page #theme-toggle,
+
+:root[data-theme="light"]
+body.login-page #theme-toggle,
+
+:root[data-theme="light"]
+body.dashboard-page #theme-toggle {
+    --register-stars: #24659c;
+}
+
+/* ===== NOISIS I18N: consistent language-switch button ===== */
+body.login-page .login-topbar-actions > a.noisis-lang-switch,
+body.register-page .register-topbar-actions > a.noisis-lang-switch {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 10px 18px;
+    margin: 0;
+    border-radius: 12px;
+    background: #263b51;
+    border: 1px solid #506176;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    overflow: hidden;
+    isolation: isolate;
+    --register-stars: #ffe59a;
+}
+:root[data-theme="light"] body.login-page .login-topbar-actions > a.noisis-lang-switch,
+:root[data-theme="light"] body.register-page .register-topbar-actions > a.noisis-lang-switch {
+    background: #e6edf5;
+    border-color: #b9c4d0;
+    color: #152438;
+    --register-stars: #24659c;
+}
+body.login-page .login-topbar-actions > a.noisis-lang-switch:focus-visible,
+body.register-page .register-topbar-actions > a.noisis-lang-switch:focus-visible,
+body.dashboard-page .dashboard-topbar-actions > a.noisis-lang-switch:focus-visible {
+    outline: 3px solid #9ac8fc;
+    outline-offset: 3px;
+}
+@media (max-width: 600px) {
+    body.login-page .login-topbar-actions > a.noisis-lang-switch,
+    body.register-page .register-topbar-actions > a.noisis-lang-switch {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+}
