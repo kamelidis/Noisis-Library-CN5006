@@ -29,9 +29,9 @@ if (
         | <?= te("brand_name") ?>
     </title>
 
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=mobile-20261213">
 
-    <script src="theme.js" defer></script>
+    <script src="theme.js?v=mobile-20261213" defer></script>
     <script src="comets.js?v=4" defer></script>
     <script src="dashboard-ripples.js" defer></script>
 </head>

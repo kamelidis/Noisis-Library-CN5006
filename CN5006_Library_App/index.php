@@ -62,15 +62,15 @@ $videoAvailable = is_file(
 
     <title><?= te("home_page_title") ?></title>
 
-    <link rel="stylesheet" href="style.css?v=10">
-    <link rel="stylesheet" href="home.css?v=7">
+    <link rel="stylesheet" href="style.css?v=mobile-20261213">
+    <link rel="stylesheet" href="home.css?v=mobile-20261213">
 
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     >
 
-    <script src="theme.js" defer></script>
+    <script src="theme.js?v=mobile-20261213" defer></script>
     <script src="comets.js?v=2" defer></script>
     <script src="home-ripples.js" defer></script>
 </head>

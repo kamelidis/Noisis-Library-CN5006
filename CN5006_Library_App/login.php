@@ -70,9 +70,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <title><?= te("login_page_title") ?></title>
 
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=mobile-20261213">
 
-    <script src="theme.js" defer></script>
+    <script src="theme.js?v=mobile-20261213" defer></script>
     <script src="comets.js?v=3" defer></script>
 </head>
 
@@ -154,7 +154,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <?php endif; ?>
 
-        <form method="POST" action="login.php">
+        <form method="POST" action="login.php" novalidate>
 
             <label for="email">
                 Email:
@@ -170,6 +170,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     "UTF-8"
                 ) ?>"
                 autocomplete="email"
+                inputmode="email"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
                 required
             >
 

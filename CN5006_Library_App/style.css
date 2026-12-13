@@ -1703,3 +1703,57 @@ body.dashboard-page .dashboard-topbar-actions > a.noisis-lang-switch:focus-visib
         padding: 9px 12px;
     }
 }
+
+
+/* ===== NOISIS MOBILE COMPATIBILITY (CW1 final testing) ===== */
+/* Explicit light colors also protect the layout in mobile automatic dark appearance. */
+html[data-theme="light"] {
+    color-scheme: light !important;
+    background-color: #f4f6f8;
+}
+html[data-theme="light"] body.home-page {
+    --home-bg: #f4f6f8 !important;
+    --home-panel: #ffffff !important;
+    --home-card: #ffffff !important;
+    --home-text: #152438 !important;
+    --home-muted: #506176 !important;
+    --home-border: #d7e0ea !important;
+    background-color: #f4f6f8 !important;
+    color: #152438 !important;
+}
+html[data-theme="light"] body.login-page,
+html[data-theme="light"] body.register-page,
+html[data-theme="light"] body.dashboard-page {
+    background-color: #f4f6f8 !important;
+    color: #152438;
+}
+html[data-theme="light"] body.login-page main.login-shell,
+html[data-theme="light"] body.register-page main.register-shell,
+html[data-theme="light"] body.dashboard-page .dashboard-hero {
+    background-color: #ffffff !important;
+}
+/* Mobile keyboards and touch browsers can interfere with native form validity UI.
+   PHP still validates email and password on the server. */
+body.login-page form button[type="submit"] {
+    touch-action: manipulation;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+}
+body.login-page form input {
+    font-size: 16px;
+}
+body.login-page p[role="alert"] {
+    padding: 12px 14px;
+    border: 1px solid #e8adba;
+    border-radius: 10px;
+    background-color: #fff0f2;
+    color: #8e2133;
+    font-weight: 600;
+    line-height: 1.5;
+}
+html[data-theme="dark"] body.login-page p[role="alert"] {
+    background-color: #492b36;
+    border-color: #8a4454;
+    color: #ffd1d1;
+}
